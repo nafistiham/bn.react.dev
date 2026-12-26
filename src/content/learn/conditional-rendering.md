@@ -154,21 +154,21 @@ export default function PackingList() {
 
 বাস্তবে, কোনো কম্পোনেন্ট থেকে `null` রিটার্ন করা খুব একটা প্রচলিত নয়, কারণ যে ডেভেলপার এটি রেন্ডার করার চেষ্টা করছেন তিনি এতে অবাক হতে পারেন। বরং বেশিরভাগ সময় আপনি প্যারেন্ট কম্পোনেন্টের JSX-এ শর্তসাপেক্ষে কম্পোনেন্টটি অন্তর্ভুক্ত বা বাদ দেবেন। চলুন দেখা যাক কীভাবে তা করতে হয়!
 
-## Conditionally including JSX {/*conditionally-including-jsx*/}
+## শর্তসাপেক্ষে JSX অন্তর্ভুক্ত করা {/*conditionally-including-jsx*/}
 
-In the previous example, you controlled which (if any!) JSX tree would be returned by the component. You may already have noticed some duplication in the render output:
+আগের উদাহরণে আপনি নিয়ন্ত্রণ করেছেন কম্পোনেন্টটি কোন JSX ট্রি (যদি আদৌ কোনোটি রিটার্ন করে!) রিটার্ন করবে। রেন্ডার আউটপুটে আপনি হয়তো ইতিমধ্যেই কিছু পুনরাবৃত্তি লক্ষ করেছেন:
 
 ```js
 <li className="item">{name} ✅</li>
 ```
 
-is very similar to
+এর সাথে নিচের লাইনটির অনেকটাই মিল রয়েছে:
 
 ```js
 <li className="item">{name}</li>
 ```
 
-Both of the conditional branches return `<li className="item">...</li>`:
+দুটি শর্তসাপেক্ষ শাখাই `<li className="item">...</li>` রিটার্ন করে:
 
 ```js
 if (isPacked) {
@@ -177,13 +177,13 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-While this duplication isn't harmful, it could make your code harder to maintain. What if you want to change the `className`? You'd have to do it in two places in your code! In such a situation, you could conditionally include a little JSX to make your code more [DRY.](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+এই পুনরাবৃত্তি ক্ষতিকর না হলেও এটি আপনার কোড রক্ষণাবেক্ষণ করা কঠিন করে তুলতে পারে। ধরুন আপনি `className` পরিবর্তন করতে চান—তখন কোডের দুটি জায়গায় তা বদলাতে হবে! এমন পরিস্থিতিতে আপনি কোডকে আরও [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) রাখতে শর্তসাপেক্ষে অল্প একটু JSX অন্তর্ভুক্ত করতে পারেন।
 
-### Conditional (ternary) operator (`? :`) {/*conditional-ternary-operator--*/}
+### শর্তসাপেক্ষ (টার্নারি) অপারেটর (`? :`) {/*conditional-ternary-operator--*/}
 
-JavaScript has a compact syntax for writing a conditional expression -- the [conditional operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) or "ternary operator".
+শর্তসাপেক্ষ এক্সপ্রেশন লেখার জন্য জাভাস্ক্রিপ্টে একটি সংক্ষিপ্ত সিনট্যাক্স রয়েছে—[শর্তসাপেক্ষ অপারেটর](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) বা "টার্নারি অপারেটর"।
 
-Instead of this:
+এটির পরিবর্তে:
 
 ```js
 if (isPacked) {
@@ -192,7 +192,7 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-You can write this:
+আপনি এটি লিখতে পারেন:
 
 ```js
 return (
@@ -202,13 +202,13 @@ return (
 );
 ```
 
-You can read it as *"if `isPacked` is true, then (`?`) render `name + ' ✅'`, otherwise (`:`) render `name`"*.
+আপনি এটি এভাবে পড়তে পারেন: *"যদি `isPacked` সত্য হয়, তাহলে (`?`) `name + ' ✅'` রেন্ডার করো, অন্যথায় (`:`) `name` রেন্ডার করো"*।
 
 <DeepDive>
 
-#### Are these two examples fully equivalent? {/*are-these-two-examples-fully-equivalent*/}
+#### এই দুটি উদাহরণ কি পুরোপুরি সমতুল্য? {/*are-these-two-examples-fully-equivalent*/}
 
-If you're coming from an object-oriented programming background, you might assume that the two examples above are subtly different because one of them may create two different "instances" of `<li>`. But JSX elements aren't "instances" because they don't hold any internal state and aren't real DOM nodes. They're lightweight descriptions, like blueprints. So these two examples, in fact, *are* completely equivalent. [Preserving and Resetting State](/learn/preserving-and-resetting-state) goes into detail about how this works.
+আপনি যদি অবজেক্ট-অরিয়েন্টেড প্রোগ্রামিং ব্যাকগ্রাউন্ড থেকে আসেন, তবে মনে হতে পারে উপরের দুটি উদাহরণের মধ্যে সূক্ষ্ম পার্থক্য আছে, কারণ একটিতে `<li>`-এর দুটি আলাদা "ইনস্ট্যান্স" তৈরি হতে পারে। কিন্তু JSX এলিমেন্টগুলো "ইনস্ট্যান্স" নয়, কারণ এগুলো কোনো অভ্যন্তরীণ স্টেট ধরে রাখে না এবং এগুলো আসল DOM নোড নয়। এগুলো ব্লুপ্রিন্টের মতো হালকা বিবরণ মাত্র। তাই এই দুটি উদাহরণ আসলে *পুরোপুরিই* সমতুল্য। এটি কীভাবে কাজ করে তা [স্টেট সংরক্ষণ এবং রিসেট করা](/learn/preserving-and-resetting-state) পেইজে বিস্তারিত আলোচনা করা হয়েছে।
 
 </DeepDive>
 
