@@ -246,29 +246,29 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 <Pitfall>
 
-Arrow functions implicitly return the expression right after `=>`, so you didn't need a `return` statement:
+অ্যারো ফাংশন `=>`-এর ঠিক পরের এক্সপ্রেশনটি স্বয়ংক্রিয়ভাবে (implicitly) রিটার্ন করে, তাই এখানে আপনার আলাদা করে `return` স্টেটমেন্ট লেখার প্রয়োজন হয়নি:
 
 ```js
 const listItems = chemists.map(person =>
-  <li>...</li> // Implicit return!
+  <li>...</li> // ইমপ্লিসিট রিটার্ন!
 );
 ```
 
-However, **you must write `return` explicitly if your `=>` is followed by a `{` curly brace!**
+তবে, **আপনার `=>`-এর পরে যদি `{` কার্লি ব্রেস থাকে, তবে আপনাকে অবশ্যই স্পষ্টভাবে `return` লিখতে হবে!**
 
 ```js
-const listItems = chemists.map(person => { // Curly brace
+const listItems = chemists.map(person => { // কার্লি ব্রেস
   return <li>...</li>;
 });
 ```
 
-Arrow functions containing `=> {` are said to have a ["block body".](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#function_body) They let you write more than a single line of code, but you *have to* write a `return` statement yourself. If you forget it, nothing gets returned!
+যে অ্যারো ফাংশনগুলোতে `=> {` থাকে, সেগুলোকে ["ব্লক বডি" (block body)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#function_body) বলা হয়। এগুলো আপনাকে এক লাইনের বেশি কোড লেখার সুযোগ দেয়, তবে আপনাকে নিজেই একটি `return` স্টেটমেন্ট লিখতে *হবে*। এটি লিখতে ভুলে গেলে কিছুই রিটার্ন হবে না!
 
 </Pitfall>
 
-## Keeping list items in order with `key` {/*keeping-list-items-in-order-with-key*/}
+## `key` দিয়ে তালিকার আইটেমগুলোর ক্রম ঠিক রাখা {/*keeping-list-items-in-order-with-key*/}
 
-Notice that all the sandboxes above show an error in the console:
+খেয়াল করুন, উপরের সবকটি স্যান্ডবক্সেই কনসোলে একটি এরর দেখাচ্ছে:
 
 <ConsoleBlock level="error">
 
@@ -276,7 +276,7 @@ Warning: Each child in a list should have a unique "key" prop.
 
 </ConsoleBlock>
 
-You need to give each array item a `key` -- a string or a number that uniquely identifies it among other items in that array:
+অ্যারের প্রতিটি আইটেমকে একটি `key` দিতে হবে—একটি স্ট্রিং বা সংখ্যা যা সেই অ্যারের অন্যান্য আইটেমের মধ্যে সেটিকে অনন্যভাবে শনাক্ত করে:
 
 ```js
 <li key={person.id}>...</li>
@@ -284,13 +284,13 @@ You need to give each array item a `key` -- a string or a number that uniquely i
 
 <Note>
 
-JSX elements directly inside a `map()` call always need keys!
+সরাসরি কোনো `map()` কলের ভেতরে থাকা JSX এলিমেন্টগুলোর জন্য সবসময়ই `key` প্রয়োজন!
 
 </Note>
 
-Keys tell React which array item each component corresponds to, so that it can match them up later. This becomes important if your array items can move (e.g. due to sorting), get inserted, or get deleted. A well-chosen `key` helps React infer what exactly has happened, and make the correct updates to the DOM tree.
+কোন কম্পোনেন্টটি অ্যারের কোন আইটেমের সাথে সম্পর্কিত তা `key` React-কে জানিয়ে দেয়, যাতে React পরে সেগুলোকে সঠিকভাবে মেলাতে পারে। আপনার অ্যারের আইটেমগুলো যদি স্থান পরিবর্তন করতে পারে (যেমন সর্টিংয়ের কারণে), নতুন আইটেম যুক্ত হতে পারে, বা কোনো আইটেম মুছে ফেলা হতে পারে, তবে এটি অত্যন্ত গুরুত্বপূর্ণ হয়ে ওঠে। সঠিকভাবে বেছে নেওয়া একটি `key` React-কে ঠিক কী ঘটেছে তা বুঝতে এবং DOM ট্রিতে সঠিক আপডেট করতে সাহায্য করে।
 
-Rather than generating keys on the fly, you should include them in your data:
+তাৎক্ষণিকভাবে `key` তৈরি না করে সেগুলোকে আপনার ডেটার ভেতরেই রাখা উচিত:
 
 <Sandpack>
 
