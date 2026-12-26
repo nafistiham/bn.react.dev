@@ -534,15 +534,15 @@ export default function PackingList() {
 
 </Solution>
 
-#### Show the item importance with `&&` {/*show-the-item-importance-with-*/}
+#### `&&` দিয়ে আইটেমের গুরুত্ব দেখান {/*show-the-item-importance-with-*/}
 
-In this example, each `Item` receives a numerical `importance` prop. Use the `&&` operator to render "_(Importance: X)_" in italics, but only for items that have non-zero importance. Your item list should end up looking like this:
+এই উদাহরণে প্রতিটি `Item` একটি সংখ্যাসূচক `importance` প্রপ পায়। যে আইটেমগুলোর গুরুত্ব শূন্য নয়, কেবল সেগুলোর ক্ষেত্রেই ইটালিক ফন্টে "_(Importance: X)_" রেন্ডার করতে `&&` অপারেটর ব্যবহার করুন। আপনার আইটেম তালিকাটি শেষ পর্যন্ত দেখতে এমন হওয়া উচিত:
 
 * Space suit _(Importance: 9)_
 * Helmet with a golden leaf
 * Photo of Tam _(Importance: 6)_
 
-Don't forget to add a space between the two labels!
+দুটি লেবেলের মাঝে একটি স্পেস যোগ করতে ভুলবেন না!
 
 <Sandpack>
 
@@ -582,7 +582,7 @@ export default function PackingList() {
 
 <Solution>
 
-This should do the trick:
+এটি কাজ করবে:
 
 <Sandpack>
 
@@ -624,15 +624,15 @@ export default function PackingList() {
 
 </Sandpack>
 
-Note that you must write `importance > 0 && ...` rather than `importance && ...` so that if the `importance` is `0`, `0` isn't rendered as the result!
+খেয়াল রাখবেন, `importance && ...`-এর বদলে অবশ্যই `importance > 0 && ...` লিখতে হবে, যেন `importance` `0` হলে ফলাফল হিসেবে `0` রেন্ডার না হয়ে যায়!
 
-In this solution, two separate conditions are used to insert a space between the name and the importance label. Alternatively, you could use a Fragment with a leading space: `importance > 0 && <> <i>...</i></>` or add a space immediately inside the `<i>`:  `importance > 0 && <i> ...</i>`.
+এই সমাধানে নাম ও গুরুত্বের লেবেলের মাঝে একটি স্পেস বসাতে দুটি আলাদা শর্ত ব্যবহার করা হয়েছে। বিকল্প হিসেবে আপনি শুরুতে স্পেসসহ একটি Fragment ব্যবহার করতে পারেন: `importance > 0 && <> <i>...</i></>`, অথবা সরাসরি `<i>`-এর ভেতরেই শুরুতে একটি স্পেস যোগ করতে পারেন: `importance > 0 && <i> ...</i>`।
 
 </Solution>
 
-#### Refactor a series of `? :` to `if` and variables {/*refactor-a-series-of---to-if-and-variables*/}
+#### একগুচ্ছ `? :` কে `if` ও ভ্যারিয়েবলে রিফ্যাক্টর করুন {/*refactor-a-series-of---to-if-and-variables*/}
 
-This `Drink` component uses a series of `? :` conditions to show different information depending on whether the `name` prop is `"tea"` or `"coffee"`. The problem is that the information about each drink is spread across multiple conditions. Refactor this code to use a single `if` statement instead of three `? :` conditions.
+এই `Drink` কম্পোনেন্টটি `name` প্রপ `"tea"` না `"coffee"` তার উপর নির্ভর করে ভিন্ন তথ্য দেখাতে একগুচ্ছ `? :` শর্ত ব্যবহার করে। সমস্যা হলো, প্রতিটি পানীয়ের তথ্য একাধিক শর্তের মধ্যে ছড়িয়ে আছে। তিনটি `? :` শর্তের বদলে একটিমাত্র `if` স্টেটমেন্ট ব্যবহার করে কোডটি রিফ্যাক্টর করুন।
 
 <Sandpack>
 
@@ -665,11 +665,11 @@ export default function DrinkList() {
 
 </Sandpack>
 
-Once you've refactored the code to use `if`, do you have further ideas on how to simplify it?
+`if` ব্যবহার করে কোডটি রিফ্যাক্টর করার পর, এটিকে আরও সহজ করার কোনো উপায় কি আপনার মাথায় আসছে?
 
 <Solution>
 
-There are multiple ways you could go about this, but here is one starting point:
+এটি করার একাধিক উপায় আছে, তবে এখানে একটি শুরুর উপায় দেওয়া হলো:
 
 <Sandpack>
 
@@ -712,9 +712,9 @@ export default function DrinkList() {
 
 </Sandpack>
 
-Here the information about each drink is grouped together instead of being spread across multiple conditions. This makes it easier to add more drinks in the future.
+এখানে প্রতিটি পানীয়ের তথ্য একাধিক শর্তে ছড়িয়ে না রেখে একসাথে গুছিয়ে রাখা হয়েছে। এর ফলে ভবিষ্যতে নতুন পানীয় যোগ করা সহজ হবে।
 
-Another solution would be to remove the condition altogether by moving the information into objects:
+আরেকটি সমাধান হলো, তথ্যগুলোকে অবজেক্টের ভেতরে সরিয়ে নিয়ে শর্তটি পুরোপুরি বাদ দেওয়া:
 
 <Sandpack>
 
