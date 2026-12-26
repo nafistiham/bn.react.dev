@@ -63,7 +63,7 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-If the `isPacked` prop is `true`, this code **returns a different JSX tree.** With this change, some of the items get a checkmark at the end:
+`isPacked` প্রপটি `true` হলে এই কোডটি **একটি ভিন্ন JSX ট্রি রিটার্ন করে।** এই পরিবর্তনের ফলে কিছু আইটেমের শেষে একটি টিকচিহ্ন যুক্ত হয়:
 
 <Sandpack>
 
@@ -100,13 +100,13 @@ export default function PackingList() {
 
 </Sandpack>
 
-Try editing what gets returned in either case, and see how the result changes!
+দুটি ক্ষেত্রে কী রিটার্ন হচ্ছে তা পরিবর্তন করে দেখুন, আর ফলাফল কীভাবে বদলায় তা লক্ষ করুন!
 
-Notice how you're creating branching logic with JavaScript's `if` and `return` statements. In React, control flow (like conditions) is handled by JavaScript.
+খেয়াল করুন কীভাবে আপনি জাভাস্ক্রিপ্টের `if` ও `return` স্টেটমেন্ট দিয়ে ব্রাঞ্চিং লজিক তৈরি করছেন। React-এ কন্ট্রোল ফ্লো (যেমন শর্ত) জাভাস্ক্রিপ্টের মাধ্যমেই নিয়ন্ত্রিত হয়।
 
-### Conditionally returning nothing with `null` {/*conditionally-returning-nothing-with-null*/}
+### `null` দিয়ে শর্তসাপেক্ষে কিছু রিটার্ন না করা {/*conditionally-returning-nothing-with-null*/}
 
-In some situations, you won't want to render anything at all. For example, say you don't want to show packed items at all. A component must return something. In this case, you can return `null`:
+কিছু পরিস্থিতিতে আপনি হয়তো একেবারেই কিছু রেন্ডার করতে চাইবেন না। উদাহরণস্বরূপ, ধরুন আপনি প্যাক করা আইটেমগুলো মোটেও দেখাতে চান না। একটি কম্পোনেন্টকে অবশ্যই কিছু না কিছু রিটার্ন করতে হয়। সেক্ষেত্রে আপনি `null` রিটার্ন করতে পারেন:
 
 ```js
 if (isPacked) {
@@ -115,7 +115,7 @@ if (isPacked) {
 return <li className="item">{name}</li>;
 ```
 
-If `isPacked` is true, the component will return nothing, `null`. Otherwise, it will return JSX to render.
+`isPacked` যদি true হয়, তবে কম্পোনেন্টটি কিছুই রিটার্ন করবে না—অর্থাৎ `null` রিটার্ন করবে। অন্যথায়, রেন্ডার করার জন্য JSX রিটার্ন করবে।
 
 <Sandpack>
 
@@ -152,7 +152,7 @@ export default function PackingList() {
 
 </Sandpack>
 
-In practice, returning `null` from a component isn't common because it might surprise a developer trying to render it. More often, you would conditionally include or exclude the component in the parent component's JSX. Here's how to do that!
+বাস্তবে, কোনো কম্পোনেন্ট থেকে `null` রিটার্ন করা খুব একটা প্রচলিত নয়, কারণ যে ডেভেলপার এটি রেন্ডার করার চেষ্টা করছেন তিনি এতে অবাক হতে পারেন। বরং বেশিরভাগ সময় আপনি প্যারেন্ট কম্পোনেন্টের JSX-এ শর্তসাপেক্ষে কম্পোনেন্টটি অন্তর্ভুক্ত বা বাদ দেবেন। চলুন দেখা যাক কীভাবে তা করতে হয়!
 
 ## Conditionally including JSX {/*conditionally-including-jsx*/}
 
