@@ -212,7 +212,7 @@ return (
 
 </DeepDive>
 
-Now let's say you want to wrap the completed item's text into another HTML tag, like `<del>` to strike it out. You can add even more newlines and parentheses so that it's easier to nest more JSX in each of the cases:
+এবার ধরুন, সম্পন্ন হওয়া আইটেমের টেক্সট কেটে দেওয়ার (strike out) জন্য আপনি সেটি আরেকটি HTML ট্যাগে, যেমন `<del>`-এর ভেতরে মুড়ে দিতে চান। প্রতিটি ক্ষেত্রে আরও JSX নেস্ট করা সহজ করতে আপনি আরও নিউলাইন ও প্রথম বন্ধনী (parentheses) যোগ করতে পারেন:
 
 <Sandpack>
 
@@ -256,11 +256,11 @@ export default function PackingList() {
 
 </Sandpack>
 
-This style works well for simple conditions, but use it in moderation. If your components get messy with too much nested conditional markup, consider extracting child components to clean things up. In React, markup is a part of your code, so you can use tools like variables and functions to tidy up complex expressions.
+সহজ শর্তের জন্য এই ধরনটি বেশ ভালো কাজ করে, তবে এটি পরিমিতভাবে ব্যবহার করুন। অতিরিক্ত নেস্টেড শর্তসাপেক্ষ মার্কআপের কারণে আপনার কম্পোনেন্টগুলো জটিল হয়ে পড়লে কোড পরিচ্ছন্ন রাখতে চাইল্ড কম্পোনেন্ট আলাদা করে নেওয়ার কথা বিবেচনা করুন। React-এ মার্কআপ আপনার কোডেরই অংশ, তাই জটিল এক্সপ্রেশন গুছিয়ে রাখতে আপনি ভ্যারিয়েবল ও ফাংশনের মতো টুল ব্যবহার করতে পারেন।
 
-### Logical AND operator (`&&`) {/*logical-and-operator-*/}
+### লজিক্যাল AND অপারেটর (`&&`) {/*logical-and-operator-*/}
 
-Another common shortcut you'll encounter is the [JavaScript logical AND (`&&`) operator.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND#:~:text=The%20logical%20AND%20(%20%26%26%20)%20operator,it%20returns%20a%20Boolean%20value.) Inside React components, it often comes up when you want to render some JSX when the condition is true, **or render nothing otherwise.** With `&&`, you could conditionally render the checkmark only if `isPacked` is `true`:
+আরেকটি প্রচলিত শর্টকাট যা আপনি প্রায়ই দেখবেন তা হলো [জাভাস্ক্রিপ্টের লজিক্যাল AND (`&&`) অপারেটর।](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND#:~:text=The%20logical%20AND%20(%20%26%26%20)%20operator,it%20returns%20a%20Boolean%20value.) React কম্পোনেন্টের ভেতরে এটি প্রায়ই ব্যবহৃত হয় যখন আপনি শর্তটি সত্য হলে কিছু JSX রেন্ডার করতে চান, **অথবা অন্যথায় কিছুই রেন্ডার করতে চান না।** `&&` ব্যবহার করে আপনি কেবল `isPacked` `true` হলেই শর্তসাপেক্ষে টিকচিহ্নটি রেন্ডার করতে পারেন:
 
 ```js
 return (
@@ -270,9 +270,9 @@ return (
 );
 ```
 
-You can read this as *"if `isPacked`, then (`&&`) render the checkmark, otherwise, render nothing"*.
+আপনি এটি এভাবে পড়তে পারেন: *"যদি `isPacked` সত্য হয়, তাহলে (`&&`) টিকচিহ্নটি রেন্ডার করো, অন্যথায় কিছুই রেন্ডার কোরো না"*।
 
-Here it is in action:
+চলুন এর প্রয়োগ দেখা যাক:
 
 <Sandpack>
 
@@ -310,18 +310,18 @@ export default function PackingList() {
 
 </Sandpack>
 
-A [JavaScript && expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) returns the value of its right side (in our case, the checkmark) if the left side (our condition) is `true`. But if the condition is `false`, the whole expression becomes `false`. React considers `false` as a "hole" in the JSX tree, just like `null` or `undefined`, and doesn't render anything in its place.
+একটি [জাভাস্ক্রিপ্ট && এক্সপ্রেশন](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) বাম পাশের অংশটি (আমাদের শর্ত) `true` হলে ডান পাশের ভ্যালুটি (আমাদের ক্ষেত্রে টিকচিহ্ন) রিটার্ন করে। কিন্তু শর্তটি `false` হলে পুরো এক্সপ্রেশনটিই `false` হয়ে যায়। React `null` বা `undefined`-এর মতো `false`-কেও JSX ট্রিতে একটি "ফাঁকা জায়গা" (hole) হিসেবে গণ্য করে এবং এর জায়গায় কিছুই রেন্ডার করে না।
 
 
 <Pitfall>
 
-**Don't put numbers on the left side of `&&`.**
+**`&&`-এর বাম পাশে সংখ্যা বসাবেন না।**
 
-To test the condition, JavaScript converts the left side to a boolean automatically. However, if the left side is `0`, then the whole expression gets that value (`0`), and React will happily render `0` rather than nothing.
+শর্ত যাচাই করার জন্য জাভাস্ক্রিপ্ট বাম পাশের অংশটিকে স্বয়ংক্রিয়ভাবে বুলিয়ানে রূপান্তর করে। তবে বাম পাশের ভ্যালু `0` হলে পুরো এক্সপ্রেশনটির ভ্যালুই `0` হয়ে যায়, আর React তখন কিছুই না দেখানোর বদলে নির্দ্বিধায় `0` রেন্ডার করে দেয়।
 
-For example, a common mistake is to write code like `messageCount && <p>New messages</p>`. It's easy to assume that it renders nothing when `messageCount` is `0`, but it really renders the `0` itself!
+উদাহরণস্বরূপ, একটি সাধারণ ভুল হলো `messageCount && <p>New messages</p>`-এর মতো কোড লেখা। সহজেই মনে হতে পারে যে `messageCount` `0` হলে এটি কিছুই রেন্ডার করবে না, কিন্তু এটি আসলে `0` সংখ্যাটিই রেন্ডার করে ফেলে!
 
-To fix it, make the left side a boolean: `messageCount > 0 && <p>New messages</p>`.
+এটি ঠিক করতে বাম পাশের অংশটিকে বুলিয়ান করে নিন: `messageCount > 0 && <p>New messages</p>`।
 
 </Pitfall>
 
