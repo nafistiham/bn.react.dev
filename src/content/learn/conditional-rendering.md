@@ -1,24 +1,24 @@
 ---
-title: Conditional Rendering
+title: শর্তসাপেক্ষ রেন্ডারিং
 ---
 
 <Intro>
 
-Your components will often need to display different things depending on different conditions. In React, you can conditionally render JSX using JavaScript syntax like `if` statements, `&&`, and `? :` operators.
+আপনার কম্পোনেন্টগুলোকে প্রায়ই ভিন্ন ভিন্ন শর্তের উপর নির্ভর করে আলাদা আলাদা জিনিস দেখাতে হয়। React-এ আপনি `if` স্টেটমেন্ট, `&&`, এবং `? :` অপারেটরের মতো জাভাস্ক্রিপ্ট সিনট্যাক্স ব্যবহার করে শর্তসাপেক্ষে JSX রেন্ডার করতে পারেন।
 
 </Intro>
 
 <YouWillLearn>
 
-* How to return different JSX depending on a condition
-* How to conditionally include or exclude a piece of JSX
-* Common conditional syntax shortcuts you’ll encounter in React codebases
+* কোনো শর্তের উপর নির্ভর করে কীভাবে ভিন্ন JSX রিটার্ন করতে হয়
+* কীভাবে শর্তসাপেক্ষে JSX-এর কোনো অংশ অন্তর্ভুক্ত বা বাদ দিতে হয়
+* React কোডবেইজে সাধারণত ব্যবহৃত শর্তসাপেক্ষ সিনট্যাক্স শর্টকাটগুলো
 
 </YouWillLearn>
 
-## Conditionally returning JSX {/*conditionally-returning-jsx*/}
+## শর্তসাপেক্ষে JSX রিটার্ন করা {/*conditionally-returning-jsx*/}
 
-Let’s say you have a `PackingList` component rendering several `Item`s, which can be marked as packed or not:
+ধরুন আপনার একটি `PackingList` কম্পোনেন্ট আছে যা কয়েকটি `Item` রেন্ডার করে, যেগুলো প্যাক করা হয়েছে কি না তা চিহ্নিত করা যায়:
 
 <Sandpack>
 
@@ -52,9 +52,9 @@ export default function PackingList() {
 
 </Sandpack>
 
-Notice that some of the `Item` components have their `isPacked` prop set to `true` instead of `false`. You want to add a checkmark (✅) to packed items if `isPacked={true}`.
+খেয়াল করুন, কিছু `Item` কম্পোনেন্টের `isPacked` প্রপটি `false`-এর বদলে `true` সেট করা আছে। আপনি চান যে `isPacked={true}` হলে প্যাক করা আইটেমগুলোর সাথে একটি টিকচিহ্ন (✅) যোগ হোক।
 
-You can write this as an [`if`/`else` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) like so:
+আপনি এটিকে এভাবে একটি [`if`/`else` স্টেটমেন্ট](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) হিসেবে লিখতে পারেন:
 
 ```js
 if (isPacked) {
