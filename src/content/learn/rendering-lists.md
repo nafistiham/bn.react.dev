@@ -884,13 +884,13 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 </Solution>
 
-#### Nested lists in one component {/*nested-lists-in-one-component*/}
+#### একটি কম্পোনেন্টের ভেতরে নেস্টেড তালিকা {/*nested-lists-in-one-component*/}
 
-Make a list of recipes from this array! For each recipe in the array, display its name as an `<h2>` and list its ingredients in a `<ul>`.
+এই অ্যারেটি থেকে রেসিপির একটি তালিকা তৈরি করুন! অ্যারের প্রতিটি রেসিপির জন্য এর নামটি `<h2>`-এ দেখান এবং এর উপাদানগুলো (ingredients) একটি `<ul>`-এ তালিকাভুক্ত করুন।
 
 <Hint>
 
-This will require nesting two different `map` calls.
+এর জন্য দুটি ভিন্ন `map` কলকে নেস্ট করতে হবে।
 
 </Hint>
 
@@ -928,7 +928,7 @@ export const recipes = [{
 
 <Solution>
 
-Here is one way you could go about it:
+এটি করার একটি উপায় নিচে দেওয়া হলো:
 
 <Sandpack>
 
@@ -974,13 +974,13 @@ export const recipes = [{
 
 </Sandpack>
 
-Each of the `recipes` already includes an `id` field, so that's what the outer loop uses for its `key`. There is no ID you could use to loop over ingredients. However, it's reasonable to assume that the same ingredient won't be listed twice within the same recipe, so its name can serve as a `key`. Alternatively, you could change the data structure to add IDs, or use index as a `key` (with the caveat that you can't safely reorder ingredients).
+প্রতিটি `recipes` অবজেক্টে আগে থেকেই একটি `id` ফিল্ড রয়েছে, তাই বাইরের লুপটি সেটিকে `key` হিসেবে ব্যবহার করে। উপাদানগুলোর (ingredients) উপর লুপ চালানোর জন্য কোনো ID নেই। তবে এটি ধরে নেওয়া যুক্তিযুক্ত যে একই রেসিপির ভেতরে একই উপাদান দুবার তালিকাভুক্ত থাকবে না, তাই এর নামই `key` হিসেবে কাজ করতে পারে। বিকল্প হিসেবে, আপনি ডেটা স্ট্রাকচার পরিবর্তন করে ID যোগ করতে পারেন, অথবা ইনডেক্সকে `key` হিসেবে ব্যবহার করতে পারেন (এই সতর্কতাসহ যে তখন আপনি নিরাপদে উপাদানগুলোর ক্রম পরিবর্তন করতে পারবেন না)।
 
 </Solution>
 
-#### Extracting a list item component {/*extracting-a-list-item-component*/}
+#### একটি তালিকা আইটেম কম্পোনেন্ট আলাদা করা {/*extracting-a-list-item-component*/}
 
-This `RecipeList` component contains two nested `map` calls. To simplify it, extract a `Recipe` component from it which will accept `id`, `name`, and `ingredients` props. Where do you place the outer `key` and why?
+এই `RecipeList` কম্পোনেন্টে দুটি নেস্টেড `map` কল রয়েছে। এটি সহজ করার জন্য এর ভেতর থেকে একটি `Recipe` কম্পোনেন্ট আলাদা করুন যা `id`, `name`, ও `ingredients` প্রপস গ্রহণ করবে। বাইরের `key`-টি কোথায় বসাবেন এবং কেন?
 
 <Sandpack>
 
@@ -1028,7 +1028,7 @@ export const recipes = [{
 
 <Solution>
 
-You can copy-paste the JSX from the outer `map` into a new `Recipe` component and return that JSX. Then you can change `recipe.name` to `name`, `recipe.id` to `id`, and so on, and pass them as props to the `Recipe`:
+আপনি বাইরের `map` থেকে JSX কপি-পেস্ট করে একটি নতুন `Recipe` কম্পোনেন্টে নিয়ে গিয়ে সেই JSX রিটার্ন করতে পারেন। এরপর `recipe.name`-কে `name`, `recipe.id`-কে `id` ইত্যাদি পরিবর্তন করে সেগুলোকে `Recipe`-এ প্রপ হিসেবে পাস করতে পারেন:
 
 <Sandpack>
 
@@ -1080,9 +1080,9 @@ export const recipes = [{
 
 </Sandpack>
 
-Here, `<Recipe {...recipe} key={recipe.id} />` is a syntax shortcut saying "pass all properties of the `recipe` object as props to the `Recipe` component". You could also write each prop explicitly: `<Recipe id={recipe.id} name={recipe.name} ingredients={recipe.ingredients} key={recipe.id} />`.
+এখানে `<Recipe {...recipe} key={recipe.id} />` হলো একটি সিনট্যাক্স শর্টকাট, যার অর্থ "`recipe` অবজেক্টের সব প্রপার্টি `Recipe` কম্পোনেন্টে প্রপস হিসেবে পাস করো"। আপনি প্রতিটি প্রপ আলাদাভাবেও লিখতে পারেন: `<Recipe id={recipe.id} name={recipe.name} ingredients={recipe.ingredients} key={recipe.id} />`।
 
-**Note that the `key` is specified on the `<Recipe>` itself rather than on the root `<div>` returned from `Recipe`.** This is because this `key` is needed directly within the context of the surrounding array. Previously, you had an array of `<div>`s so each of them needed a `key`, but now you have an array of `<Recipe>`s. In other words, when you extract a component, don't forget to leave the `key` outside the JSX you copy and paste.
+**খেয়াল রাখবেন, `key`-টি `Recipe` থেকে রিটার্ন করা রুট `<div>`-এ না বসিয়ে সরাসরি `<Recipe>`-এর উপরেই বসানো হয়েছে।** এর কারণ হলো, এই `key`-টি সরাসরি এর চারপাশের অ্যারের প্রেক্ষাপটে প্রয়োজন। আগে আপনার কাছে `<div>`-এর একটি অ্যারে ছিল তাই সেগুলোর প্রতিটির একটি `key` প্রয়োজন ছিল, কিন্তু এখন আপনার কাছে `<Recipe>`-এর একটি অ্যারে রয়েছে। অন্য কথায়, যখন আপনি কোনো কম্পোনেন্ট আলাদা করেন, তখন কপি-পেস্ট করা JSX-এর বাইরেই `key`-টি রেখে দিতে ভুলবেন না।
 
 </Solution>
 
