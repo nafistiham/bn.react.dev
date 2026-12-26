@@ -325,15 +325,15 @@ export default function PackingList() {
 
 </Pitfall>
 
-### Conditionally assigning JSX to a variable {/*conditionally-assigning-jsx-to-a-variable*/}
+### শর্তসাপেক্ষে একটি ভ্যারিয়েবলে JSX অ্যাসাইন করা {/*conditionally-assigning-jsx-to-a-variable*/}
 
-When the shortcuts get in the way of writing plain code, try using an `if` statement and a variable. You can reassign variables defined with [`let`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let), so start by providing the default content you want to display, the name:
+শর্টকাটগুলো যখন সহজবোধ্য কোড লেখার পথে বাধা হয়ে দাঁড়ায়, তখন একটি `if` স্টেটমেন্ট ও একটি ভ্যারিয়েবল ব্যবহার করে দেখুন। [`let`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) দিয়ে ডিক্লেয়ার করা ভ্যারিয়েবলে নতুন ভ্যালু অ্যাসাইন করা যায়, তাই প্রথমে যে ডিফল্ট কনটেন্টটি দেখাতে চান—অর্থাৎ নামটি—তা দিয়ে শুরু করুন:
 
 ```js
 let itemContent = name;
 ```
 
-Use an `if` statement to reassign a JSX expression to `itemContent` if `isPacked` is `true`:
+`isPacked` `true` হলে `itemContent`-এ একটি JSX এক্সপ্রেশন পুনরায় অ্যাসাইন করতে একটি `if` স্টেটমেন্ট ব্যবহার করুন:
 
 ```js
 if (isPacked) {
@@ -341,7 +341,7 @@ if (isPacked) {
 }
 ```
 
-[Curly braces open the "window into JavaScript".](/learn/javascript-in-jsx-with-curly-braces#using-curly-braces-a-window-into-the-javascript-world) Embed the variable with curly braces in the returned JSX tree, nesting the previously calculated expression inside of JSX:
+[কার্লি ব্রেস "জাভাস্ক্রিপ্টের জগতে জানালা" খুলে দেয়।](/learn/javascript-in-jsx-with-curly-braces#using-curly-braces-a-window-into-the-javascript-world) রিটার্ন করা JSX ট্রিতে কার্লি ব্রেস দিয়ে ভ্যারিয়েবলটি বসিয়ে দিন, ফলে আগে হিসাব করা এক্সপ্রেশনটি JSX-এর ভেতরে যুক্ত হয়ে যাবে:
 
 ```js
 <li className="item">
@@ -349,7 +349,7 @@ if (isPacked) {
 </li>
 ```
 
-This style is the most verbose, but it's also the most flexible. Here it is in action:
+এই ধরনটি সবচেয়ে বেশি শব্দবহুল, তবে এটি সবচেয়ে নমনীয়ও বটে। চলুন এর প্রয়োগ দেখা যাক:
 
 <Sandpack>
 
@@ -391,7 +391,7 @@ export default function PackingList() {
 
 </Sandpack>
 
-Like before, this works not only for text, but for arbitrary JSX too:
+আগের মতোই, এটি কেবল টেক্সটের জন্য নয়, যেকোনো JSX-এর ক্ষেত্রেও কাজ করে:
 
 <Sandpack>
 
@@ -437,7 +437,7 @@ export default function PackingList() {
 
 </Sandpack>
 
-If you're not familiar with JavaScript, this variety of styles might seem overwhelming at first. However, learning them will help you read and write any JavaScript code -- and not just React components! Pick the one you prefer for a start, and then consult this reference again if you forget how the other ones work.
+আপনি যদি জাভাস্ক্রিপ্টের সাথে পরিচিত না হন, তবে শুরুর দিকে এত ধরনের স্টাইল কিছুটা জটিল মনে হতে পারে। তবে এগুলো শিখে নিলে শুধু React কম্পোনেন্টই নয়—যেকোনো জাভাস্ক্রিপ্ট কোড পড়া ও লেখাতেই আপনার সুবিধা হবে! শুরু করার জন্য আপনার পছন্দের যেকোনো একটি বেছে নিন, আর বাকিগুলো কীভাবে কাজ করে তা ভুলে গেলে পরে আবার এই রেফারেন্সটি দেখে নিতে পারবেন।
 
 <Recap>
 
