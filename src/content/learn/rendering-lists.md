@@ -419,22 +419,22 @@ Fragment DOM থেকে অদৃশ্য হয়ে যায়, ফলে এ�
 
 <Pitfall>
 
-You might be tempted to use an item's index in the array as its key. In fact, that's what React will use if you don't specify a `key` at all. But the order in which you render items will change over time if an item is inserted, deleted, or if the array gets reordered. Index as a key often leads to subtle and confusing bugs.
+কোনো আইটেমের অ্যারে ইনডেক্সকে `key` হিসেবে ব্যবহার করার লোভ হতে পারে। আসলে, আপনি কোনো `key` উল্লেখ না করলে React নিজেও সেটিই ব্যবহার করে। কিন্তু কোনো আইটেম যুক্ত করা হলে, মুছে ফেলা হলে, বা অ্যারেটি পুনর্বিন্যাস করা হলে সময়ের সাথে সাথে আইটেমগুলো রেন্ডার হওয়ার ক্রম বদলে যাবে। ইনডেক্সকে `key` হিসেবে ব্যবহার করলে প্রায়ই সূক্ষ্ম ও বিভ্রান্তিকর বাগ তৈরি হয়।
 
-Similarly, do not generate keys on the fly, e.g. with `key={Math.random()}`. This will cause keys to never match up between renders, leading to all your components and DOM being recreated every time. Not only is this slow, but it will also lose any user input inside the list items. Instead, use a stable ID based on the data.
+একইভাবে, তাৎক্ষণিকভাবে `key` তৈরি করবেন না, যেমন `key={Math.random()}` ব্যবহার করে। এর ফলে রেন্ডারগুলোর মধ্যে `key` কখনোই মিলবে না, এবং প্রতিবার আপনার সব কম্পোনেন্ট ও DOM নতুন করে তৈরি হবে। এটি শুধু ধীরগতিরই নয়, বরং তালিকার আইটেমগুলোর ভেতরে থাকা ব্যবহারকারীর যেকোনো ইনপুটও হারিয়ে যাবে। এর পরিবর্তে ডেটার উপর ভিত্তি করে একটি স্থায়ী ID ব্যবহার করুন।
 
-Note that your components won't receive `key` as a prop. It's only used as a hint by React itself. If your component needs an ID, you have to pass it as a separate prop: `<Profile key={id} userId={id} />`.
+খেয়াল রাখবেন, আপনার কম্পোনেন্টগুলো `key`-কে প্রপ হিসেবে পাবে না। এটি কেবল React-এর নিজের ব্যবহারের জন্য একটি ইঙ্গিত (hint) হিসেবে কাজ করে। আপনার কম্পোনেন্টের যদি কোনো ID-এর প্রয়োজন হয়, তবে সেটিকে আলাদা প্রপ হিসেবে পাস করতে হবে: `<Profile key={id} userId={id} />`।
 
 </Pitfall>
 
 <Recap>
 
-On this page you learned:
+এই পেইজে আপনি শিখেছেন:
 
-* How to move data out of components and into data structures like arrays and objects.
-* How to generate sets of similar components with JavaScript's `map()`.
-* How to create arrays of filtered items with JavaScript's `filter()`.
-* Why and how to set `key` on each component in a collection so React can keep track of each of them even if their position or data changes.
+* কীভাবে কম্পোনেন্টের বাইরে ডেটা সরিয়ে নিয়ে অ্যারে ও অবজেক্টের মতো ডেটা স্ট্রাকচারে রাখতে হয়।
+* জাভাস্ক্রিপ্টের `map()` ব্যবহার করে কীভাবে একই ধরনের কম্পোনেন্টের সেট তৈরি করতে হয়।
+* জাভাস্ক্রিপ্টের `filter()` ব্যবহার করে কীভাবে ফিল্টার করা আইটেমের অ্যারে তৈরি করতে হয়।
+* একটি সংগ্রহের প্রতিটি কম্পোনেন্টে কেন এবং কীভাবে `key` সেট করতে হয়, যাতে তাদের অবস্থান বা ডেটা বদলে গেলেও React প্রতিটি কম্পোনেন্টের হিসাব রাখতে পারে।
 
 </Recap>
 
