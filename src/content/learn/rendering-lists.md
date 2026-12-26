@@ -1086,9 +1086,9 @@ export const recipes = [{
 
 </Solution>
 
-#### List with a separator {/*list-with-a-separator*/}
+#### বিভাজকসহ (separator) তালিকা {/*list-with-a-separator*/}
 
-This example renders a famous haiku by Tachibana Hokushi, with each line wrapped in a `<p>` tag. Your job is to insert an `<hr />` separator between each paragraph. Your resulting structure should look like this:
+এই উদাহরণটি তাচিবানা হোকুশির (Tachibana Hokushi) একটি বিখ্যাত হাইকু রেন্ডার করে, যেখানে প্রতিটি লাইন একটি `<p>` ট্যাগে মোড়ানো আছে। আপনার কাজ হলো প্রতিটি অনুচ্ছেদের মাঝে একটি `<hr />` বিভাজক (separator) যোগ করা। আপনার চূড়ান্ত কাঠামোটি দেখতে এমন হওয়া উচিত:
 
 ```js
 <article>
@@ -1100,7 +1100,7 @@ This example renders a famous haiku by Tachibana Hokushi, with each line wrapped
 </article>
 ```
 
-A haiku only contains three lines, but your solution should work with any number of lines. Note that `<hr />` elements only appear *between* the `<p>` elements, not in the beginning or the end!
+একটি হাইকুতে মাত্র তিনটি লাইন থাকে, কিন্তু আপনার সমাধানটি যেকোনো সংখ্যক লাইনের জন্য কাজ করা উচিত। খেয়াল রাখবেন, `<hr />` এলিমেন্টগুলো কেবল `<p>` এলিমেন্টগুলোর *মাঝে* থাকবে, শুরুতে বা শেষে নয়!
 
 <Sandpack>
 
@@ -1143,17 +1143,17 @@ hr {
 
 </Sandpack>
 
-(This is a rare case where index as a key is acceptable because a poem's lines will never reorder.)
+(এটি এমন একটি বিরল ক্ষেত্র যেখানে ইনডেক্সকে `key` হিসেবে ব্যবহার করা গ্রহণযোগ্য, কারণ একটি কবিতার লাইনগুলোর ক্রম কখনো পরিবর্তন হবে না।)
 
 <Hint>
 
-You'll either need to convert `map` to a manual loop, or use a Fragment.
+আপনাকে হয় `map`-কে একটি ম্যানুয়াল লুপে রূপান্তর করতে হবে, নাহয় একটি Fragment ব্যবহার করতে হবে।
 
 </Hint>
 
 <Solution>
 
-You can write a manual loop, inserting `<hr />` and `<p>...</p>` into the output array as you go:
+আপনি একটি ম্যানুয়াল লুপ লিখে আউটপুট অ্যারেতে ধাপে ধাপে `<hr />` এবং `<p>...</p>` যুক্ত করতে পারেন:
 
 <Sandpack>
 
@@ -1169,7 +1169,7 @@ const poem = {
 export default function Poem() {
   let output = [];
 
-  // Fill the output array
+  // আউটপুট অ্যারেটি পূরণ করুন
   poem.lines.forEach((line, i) => {
     output.push(
       <hr key={i + '-separator'} />
@@ -1180,7 +1180,7 @@ export default function Poem() {
       </p>
     );
   });
-  // Remove the first <hr />
+  // প্রথম <hr /> সরিয়ে ফেলুন
   output.shift();
 
   return (
@@ -1208,9 +1208,9 @@ hr {
 
 </Sandpack>
 
-Using the original line index as a `key` doesn't work anymore because each separator and paragraph are now in the same array. However, you can give each of them a distinct key using a suffix, e.g. `key={i + '-text'}`.
+মূল লাইনের ইনডেক্সকে `key` হিসেবে ব্যবহার করলে এখন আর কাজ করবে না, কারণ প্রতিটি বিভাজক ও অনুচ্ছেদ এখন একই অ্যারেতে রয়েছে। তবে আপনি একটি সাফিক্স যোগ করে প্রতিটিকে আলাদা `key` দিতে পারেন, যেমন `key={i + '-text'}`।
 
-Alternatively, you could render a collection of Fragments which contain `<hr />` and `<p>...</p>`. However, the `<>...</>` shorthand syntax doesn't support passing keys, so you'd have to write `<Fragment>` explicitly:
+বিকল্প হিসেবে, আপনি `<hr />` ও `<p>...</p>` ধারণকারী একাধিক Fragment রেন্ডার করতে পারেন। তবে `<>...</>` সংক্ষিপ্ত সিনট্যাক্সটি `key` পাস করা সাপোর্ট করে না, তাই আপনাকে স্পষ্টভাবে `<Fragment>` লিখতে হবে:
 
 <Sandpack>
 
@@ -1256,7 +1256,7 @@ hr {
 
 </Sandpack>
 
-Remember, Fragments (often written as `<> </>`) let you group JSX nodes without adding extra `<div>`s!
+মনে রাখবেন, Fragment (প্রায়ই `<> </>` হিসেবে লেখা হয়) আপনাকে অতিরিক্ত `<div>` যোগ না করেই JSX নোডগুলোকে একসাথে দলবদ্ধ করতে দেয়!
 
 </Solution>
 
