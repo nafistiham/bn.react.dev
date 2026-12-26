@@ -58,7 +58,7 @@ const listItems = people.map(person => <li>{person}</li>);
 return <ul>{listItems}</ul>;
 ```
 
-Here is the result:
+এখানে ফলাফলটি দেখুন:
 
 <Sandpack>
 
@@ -85,7 +85,7 @@ li { margin-bottom: 10px; }
 
 </Sandpack>
 
-Notice the sandbox above displays a console error:
+খেয়াল করুন, উপরের স্যান্ডবক্সটি কনসোলে একটি এরর দেখাচ্ছে:
 
 <ConsoleBlock level="error">
 
@@ -93,11 +93,11 @@ Warning: Each child in a list should have a unique "key" prop.
 
 </ConsoleBlock>
 
-You'll learn how to fix this error later on this page. Before we get to that, let's add some structure to your data.
+এই পেইজের পরের দিকে আপনি এই এররটি কীভাবে ঠিক করতে হয় তা শিখবেন। সেখানে যাওয়ার আগে চলুন আপনার ডেটাকে কিছুটা গুছিয়ে নিই।
 
-## Filtering arrays of items {/*filtering-arrays-of-items*/}
+## আইটেমের অ্যারে ফিল্টার করা {/*filtering-arrays-of-items*/}
 
-This data can be structured even more.
+এই ডেটাকে আরও সুন্দরভাবে গঠন করা যায়।
 
 ```js
 const people = [{
@@ -123,11 +123,11 @@ const people = [{
 }];
 ```
 
-Let's say you want a way to only show people whose profession is `'chemist'`. You can use JavaScript's `filter()` method to return just those people. This method takes an array of items, passes them through a “test” (a function that returns `true` or `false`), and returns a new array of only those items that passed the test (returned `true`).
+ধরুন আপনি কেবল সেই ব্যক্তিদেরই দেখাতে চান যাদের পেশা `'chemist'`। কেবল সেই ব্যক্তিদের রিটার্ন করতে আপনি জাভাস্ক্রিপ্টের `filter()` মেথড ব্যবহার করতে পারেন। এই মেথডটি আইটেমের একটি অ্যারে নেয়, সেগুলোকে একটি "টেস্ট"-এর (এমন একটি ফাংশন যা `true` বা `false` রিটার্ন করে) মধ্য দিয়ে পাঠায়, এবং কেবল যে আইটেমগুলো টেস্টে উত্তীর্ণ হয়েছে (`true` রিটার্ন করেছে) সেগুলো নিয়ে একটি নতুন অ্যারে রিটার্ন করে।
 
-You only want the items where `profession` is `'chemist'`. The "test" function for this looks like `(person) => person.profession === 'chemist'`. Here's how to put it together:
+আপনি কেবল সেই আইটেমগুলো চান যেখানে `profession` হলো `'chemist'`। এর জন্য "টেস্ট" ফাংশনটি দেখতে এমন হবে: `(person) => person.profession === 'chemist'`। চলুন দেখি কীভাবে এটি একসাথে সাজাতে হয়:
 
-1. **Create** a new array of just “chemist” people, `chemists`, by calling `filter()` on the `people` filtering by `person.profession === 'chemist'`:
+1. `people` অ্যারের উপর `person.profession === 'chemist'` দিয়ে `filter()` কল করে কেবল "chemist" ব্যক্তিদের নিয়ে `chemists` নামে একটি নতুন অ্যারে **তৈরি করুন**:
 
 ```js
 const chemists = people.filter(person =>
@@ -135,7 +135,7 @@ const chemists = people.filter(person =>
 );
 ```
 
-2. Now **map** over `chemists`:
+2. এবার `chemists`-এর উপর **ম্যাপ (`map`)** করুন:
 
 ```js {1,13}
 const listItems = chemists.map(person =>
@@ -153,7 +153,7 @@ const listItems = chemists.map(person =>
 );
 ```
 
-3. Lastly, **return** the `listItems` from your component:
+3. সবশেষে, আপনার কম্পোনেন্ট থেকে `listItems` **রিটার্ন করুন**:
 
 ```js
 return <ul>{listItems}</ul>;
