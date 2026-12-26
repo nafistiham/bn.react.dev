@@ -441,12 +441,12 @@ export default function PackingList() {
 
 <Recap>
 
-* In React, you control branching logic with JavaScript.
-* You can return a JSX expression conditionally with an `if` statement.
-* You can conditionally save some JSX to a variable and then include it inside other JSX by using the curly braces.
-* In JSX, `{cond ? <A /> : <B />}` means *"if `cond`, render `<A />`, otherwise `<B />`"*.
-* In JSX, `{cond && <A />}` means *"if `cond`, render `<A />`, otherwise nothing"*.
-* The shortcuts are common, but you don't have to use them if you prefer plain `if`.
+* React-এ আপনি জাভাস্ক্রিপ্ট দিয়ে ব্রাঞ্চিং লজিক নিয়ন্ত্রণ করেন।
+* আপনি `if` স্টেটমেন্ট ব্যবহার করে শর্তসাপেক্ষে একটি JSX এক্সপ্রেশন রিটার্ন করতে পারেন।
+* আপনি শর্তসাপেক্ষে কিছু JSX একটি ভ্যারিয়েবলে সংরক্ষণ করে কার্লি ব্রেস ব্যবহার করে অন্য JSX-এর ভেতরে অন্তর্ভুক্ত করতে পারেন।
+* JSX-এ `{cond ? <A /> : <B />}` এর অর্থ হলো *"যদি `cond` সত্য হয়, তবে `<A />` রেন্ডার করো, অন্যথায় `<B />`"*।
+* JSX-এ `{cond && <A />}` এর অর্থ হলো *"যদি `cond` সত্য হয়, তবে `<A />` রেন্ডার করো, অন্যথায় কিছুই নয়"*।
+* এই শর্টকাটগুলো বেশ প্রচলিত, তবে আপনি সহজ `if` পছন্দ করলে এগুলো ব্যবহার না করলেও চলবে।
 
 </Recap>
 
@@ -454,9 +454,9 @@ export default function PackingList() {
 
 <Challenges>
 
-#### Show an icon for incomplete items with `? :` {/*show-an-icon-for-incomplete-items-with--*/}
+#### `? :` দিয়ে অসম্পূর্ণ আইটেমের জন্য একটি আইকন দেখান {/*show-an-icon-for-incomplete-items-with--*/}
 
-Use the conditional operator (`cond ? a : b`) to render a ❌ if `isPacked` isn’t `true`.
+`isPacked` যদি `true` না হয় তবে ❌ রেন্ডার করতে শর্তসাপেক্ষ অপারেটর (`cond ? a : b`) ব্যবহার করুন।
 
 <Sandpack>
 
