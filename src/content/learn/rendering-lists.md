@@ -318,31 +318,31 @@ export default function List() {
 
 ```js src/data.js active
 export const people = [{
-  id: 0, // Used in JSX as a key
+  id: 0, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Creola Katherine Johnson',
   profession: 'mathematician',
   accomplishment: 'spaceflight calculations',
   imageId: 'MK3eW3A'
 }, {
-  id: 1, // Used in JSX as a key
+  id: 1, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Mario José Molina-Pasquel Henríquez',
   profession: 'chemist',
   accomplishment: 'discovery of Arctic ozone hole',
   imageId: 'mynHUSa'
 }, {
-  id: 2, // Used in JSX as a key
+  id: 2, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Mohammad Abdus Salam',
   profession: 'physicist',
   accomplishment: 'electromagnetism theory',
   imageId: 'bE7W1ji'
 }, {
-  id: 3, // Used in JSX as a key
+  id: 3, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Percy Lavon Julian',
   profession: 'chemist',
   accomplishment: 'pioneering cortisone drugs, steroids and birth control pills',
   imageId: 'IOjWm71'
 }, {
-  id: 4, // Used in JSX as a key
+  id: 4, // JSX-এ key হিসেবে ব্যবহৃত
   name: 'Subrahmanyan Chandrasekhar',
   profession: 'astrophysicist',
   accomplishment: 'white dwarf star mass calculations',
@@ -376,11 +376,11 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 <DeepDive>
 
-#### Displaying several DOM nodes for each list item {/*displaying-several-dom-nodes-for-each-list-item*/}
+#### প্রতিটি তালিকা আইটেমের জন্য একাধিক DOM নোড দেখানো {/*displaying-several-dom-nodes-for-each-list-item*/}
 
-What do you do when each item needs to render not one, but several DOM nodes?
+যখন প্রতিটি আইটেমকে একটি নয়, বরং একাধিক DOM নোড রেন্ডার করতে হয়, তখন আপনি কী করবেন?
 
-The short [`<>...</>` Fragment](/reference/react/Fragment) syntax won't let you pass a key, so you need to either group them into a single `<div>`, or use the slightly longer and [more explicit `<Fragment>` syntax:](/reference/react/Fragment#rendering-a-list-of-fragments)
+সংক্ষিপ্ত [`<>...</>` Fragment](/reference/react/Fragment) সিনট্যাক্সে আপনি `key` পাস করতে পারবেন না, তাই আপনাকে হয় সেগুলোকে একটি `<div>`-এর ভেতরে দলবদ্ধ করতে হবে, নাহয় কিছুটা বড় এবং [আরও স্পষ্ট `<Fragment>` সিনট্যাক্স ব্যবহার করতে হবে:](/reference/react/Fragment#rendering-a-list-of-fragments)
 
 ```js
 import { Fragment } from 'react';
@@ -395,7 +395,7 @@ const listItems = people.map(person =>
 );
 ```
 
-Fragments disappear from the DOM, so this will produce a flat list of `<h1>`, `<p>`, `<h1>`, `<p>`, and so on.
+Fragment DOM থেকে অদৃশ্য হয়ে যায়, ফলে এটি `<h1>`, `<p>`, `<h1>`, `<p>` ইত্যাদি নিয়ে একটি সমতল (flat) তালিকা তৈরি করবে।
 
 </DeepDive>
 
