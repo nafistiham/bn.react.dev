@@ -1,24 +1,24 @@
 ---
-title: Rendering Lists
+title: তালিকা রেন্ডার করা
 ---
 
 <Intro>
 
-You will often want to display multiple similar components from a collection of data. You can use the [JavaScript array methods](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array#) to manipulate an array of data. On this page, you'll use [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) and [`map()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map) with React to filter and transform your array of data into an array of components.
+আপনি প্রায়ই ডেটার একটি সংগ্রহ থেকে একাধিক অনুরূপ কম্পোনেন্ট দেখাতে চাইবেন। ডেটার কোনো অ্যারে ম্যানিপুলেট করার জন্য আপনি [জাভাস্ক্রিপ্টের অ্যারে মেথডগুলো](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array#) ব্যবহার করতে পারেন। এই পেইজে আপনি React-এর সাথে [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) ও [`map()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map) ব্যবহার করে আপনার ডেটার অ্যারেকে ফিল্টার ও রূপান্তর করে কম্পোনেন্টের অ্যারেতে পরিণত করবেন।
 
 </Intro>
 
 <YouWillLearn>
 
-* How to render components from an array using JavaScript's `map()`
-* How to render only specific components using JavaScript's `filter()`
-* When and why to use React keys
+* জাভাস্ক্রিপ্টের `map()` ব্যবহার করে একটি অ্যারে থেকে কীভাবে কম্পোনেন্ট রেন্ডার করতে হয়
+* জাভাস্ক্রিপ্টের `filter()` ব্যবহার করে কীভাবে কেবল নির্দিষ্ট কম্পোনেন্টগুলো রেন্ডার করতে হয়
+* কখন এবং কেন React-এ `key` ব্যবহার করতে হয়
 
 </YouWillLearn>
 
-## Rendering data from arrays {/*rendering-data-from-arrays*/}
+## অ্যারে থেকে ডেটা রেন্ডার করা {/*rendering-data-from-arrays*/}
 
-Say that you have a list of content.
+ধরুন আপনার কাছে কনটেন্টের একটি তালিকা আছে।
 
 ```js
 <ul>
@@ -30,11 +30,11 @@ Say that you have a list of content.
 </ul>
 ```
 
-The only difference among those list items is their contents, their data. You will often need to show several instances of the same component using different data when building interfaces: from lists of comments to galleries of profile images. In these situations, you can store that data in JavaScript objects and arrays and use methods like [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) and [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) to render lists of components from them.
+এই তালিকা আইটেমগুলোর মধ্যে একমাত্র পার্থক্য হলো এদের কনটেন্ট, অর্থাৎ এদের ডেটা। ইন্টারফেস তৈরি করার সময় আপনাকে প্রায়ই ভিন্ন ভিন্ন ডেটা ব্যবহার করে একই কম্পোনেন্টের একাধিক ইনস্ট্যান্স দেখাতে হয়: কমেন্টের তালিকা থেকে শুরু করে প্রোফাইল ছবির গ্যালারি পর্যন্ত। এমন পরিস্থিতিতে আপনি সেই ডেটা জাভাস্ক্রিপ্ট অবজেক্ট ও অ্যারেতে সংরক্ষণ করতে পারেন এবং সেগুলো থেকে কম্পোনেন্টের তালিকা রেন্ডার করতে [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) ও [`filter()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)-এর মতো মেথড ব্যবহার করতে পারেন।
 
-Here’s a short example of how to generate a list of items from an array:
+একটি অ্যারে থেকে আইটেমের তালিকা তৈরি করার একটি ছোট উদাহরণ নিচে দেওয়া হলো:
 
-1. **Move** the data into an array:
+1. ডেটাগুলোকে একটি অ্যারেতে **সরিয়ে নিন**:
 
 ```js
 const people = [
@@ -46,13 +46,13 @@ const people = [
 ];
 ```
 
-2. **Map** the `people` members into a new array of JSX nodes, `listItems`:
+2. `people` অ্যারের সদস্যগুলোকে **ম্যাপ (`map`)** করে JSX নোডের একটি নতুন অ্যারে `listItems`-এ রূপান্তর করুন:
 
 ```js
 const listItems = people.map(person => <li>{person}</li>);
 ```
 
-3. **Return** `listItems` from your component wrapped in a `<ul>`:
+3. আপনার কম্পোনেন্ট থেকে `listItems`-কে একটি `<ul>`-এর ভেতরে মুড়ে **রিটার্ন** করুন:
 
 ```js
 return <ul>{listItems}</ul>;
