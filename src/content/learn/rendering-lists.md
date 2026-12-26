@@ -399,23 +399,23 @@ Fragment DOM থেকে অদৃশ্য হয়ে যায়, ফলে এ�
 
 </DeepDive>
 
-### Where to get your `key` {/*where-to-get-your-key*/}
+### `key` কোথা থেকে পাবেন {/*where-to-get-your-key*/}
 
-Different sources of data provide different sources of keys:
+ডেটার ভিন্ন ভিন্ন উৎস থেকে ভিন্ন ভিন্নভাবে `key` পাওয়া যায়:
 
-* **Data from a database:** If your data is coming from a database, you can use the database keys/IDs, which are unique by nature.
-* **Locally generated data:** If your data is generated and persisted locally (e.g. notes in a note-taking app), use an incrementing counter, [`crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID) or a package like [`uuid`](https://www.npmjs.com/package/uuid) when creating items.
+* **ডেটাবেস থেকে আসা ডেটা:** আপনার ডেটা যদি কোনো ডেটাবেস থেকে আসে, তবে আপনি ডেটাবেসের key বা ID ব্যবহার করতে পারেন, যেগুলো স্বভাবতই অনন্য হয়।
+* **স্থানীয়ভাবে তৈরি ডেটা:** আপনার ডেটা যদি স্থানীয়ভাবে তৈরি ও সংরক্ষণ করা হয় (যেমন নোট নেওয়ার অ্যাপে থাকা নোটগুলো), তবে আইটেম তৈরি করার সময় একটি ক্রমবর্ধমান কাউন্টার, [`crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID), অথবা [`uuid`](https://www.npmjs.com/package/uuid)-এর মতো কোনো প্যাকেজ ব্যবহার করুন।
 
-### Rules of keys {/*rules-of-keys*/}
+### `key`-এর নিয়মাবলি {/*rules-of-keys*/}
 
-* **Keys must be unique among siblings.** However, it’s okay to use the same keys for JSX nodes in _different_ arrays.
-* **Keys must not change** or that defeats their purpose! Don't generate them while rendering.
+* **একই প্যারেন্টের অধীনে থাকা (sibling) আইটেমগুলোর মধ্যে `key` অবশ্যই অনন্য হতে হবে।** তবে _ভিন্ন_ অ্যারের JSX নোডগুলোর জন্য একই `key` ব্যবহার করায় কোনো সমস্যা নেই।
+* **`key` কখনো পরিবর্তন হওয়া যাবে না**, নাহলে এটির মূল উদ্দেশ্যই ব্যর্থ হয়ে যাবে! রেন্ডার করার সময় `key` তৈরি করবেন না।
 
-### Why does React need keys? {/*why-does-react-need-keys*/}
+### React-এর কেন `key` প্রয়োজন? {/*why-does-react-need-keys*/}
 
-Imagine that files on your desktop didn't have names. Instead, you'd refer to them by their order -- the first file, the second file, and so on. You could get used to it, but once you delete a file, it would get confusing. The second file would become the first file, the third file would be the second file, and so on.
+কল্পনা করুন আপনার ডেস্কটপের ফাইলগুলোর কোনো নাম নেই। এর বদলে আপনি সেগুলোকে তাদের ক্রম অনুযায়ী চেনেন—প্রথম ফাইল, দ্বিতীয় ফাইল, ইত্যাদি। এতে আপনি অভ্যস্ত হয়ে যেতে পারেন, কিন্তু কোনো একটি ফাইল মুছে ফেললেই বিভ্রান্তি তৈরি হবে। দ্বিতীয় ফাইলটি হয়ে যাবে প্রথম ফাইল, তৃতীয় ফাইলটি হয়ে যাবে দ্বিতীয় ফাইল, এভাবে চলতে থাকবে।
 
-File names in a folder and JSX keys in an array serve a similar purpose. They let us uniquely identify an item between its siblings. A well-chosen key provides more information than the position within the array. Even if the _position_ changes due to reordering, the `key` lets React identify the item throughout its lifetime.
+ফোল্ডারে থাকা ফাইলের নাম এবং অ্যারেতে থাকা JSX `key` একই উদ্দেশ্য পূরণ করে। এগুলো আমাদের একই স্তরের অন্যান্য আইটেমের মধ্যে একটি আইটেমকে অনন্যভাবে শনাক্ত করতে সাহায্য করে। সঠিকভাবে বেছে নেওয়া একটি `key` অ্যারের ভেতরে আইটেমটির অবস্থানের চেয়েও বেশি তথ্য দেয়। পুনর্বিন্যাসের কারণে আইটেমটির _অবস্থান_ বদলে গেলেও, `key`-এর মাধ্যমে React পুরো জীবনচক্র জুড়ে আইটেমটিকে চিনে রাখতে পারে।
 
 <Pitfall>
 
