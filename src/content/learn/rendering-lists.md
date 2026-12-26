@@ -442,11 +442,11 @@ Fragment DOM থেকে অদৃশ্য হয়ে যায়, ফলে এ�
 
 <Challenges>
 
-#### Splitting a list in two {/*splitting-a-list-in-two*/}
+#### একটি তালিকাকে দুই ভাগে ভাগ করা {/*splitting-a-list-in-two*/}
 
-This example shows a list of all people.
+এই উদাহরণটি সকল ব্যক্তির একটি তালিকা দেখায়।
 
-Change it to show two separate lists one after another: **Chemists** and **Everyone Else.** Like previously, you can determine whether a person is a chemist by checking if `person.profession === 'chemist'`.
+এটিকে এমনভাবে পরিবর্তন করুন যাতে পরপর দুটি আলাদা তালিকা দেখায়: **Chemists** এবং **Everyone Else।** আগের মতোই, `person.profession === 'chemist'` যাচাই করে আপনি নির্ধারণ করতে পারেন কোনো ব্যক্তি রসায়নবিদ (chemist) কি না।
 
 <Sandpack>
 
@@ -537,7 +537,7 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 <Solution>
 
-You could use `filter()` twice, creating two separate arrays, and then `map` over both of them:
+আপনি দুবার `filter()` ব্যবহার করে দুটি আলাদা অ্যারে তৈরি করতে পারেন, এবং তারপর দুটির উপরেই `map` চালাতে পারেন:
 
 <Sandpack>
 
@@ -650,9 +650,9 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 </Sandpack>
 
-In this solution, the `map` calls are placed directly inline into the parent `<ul>` elements, but you could introduce variables for them if you find that more readable.
+এই সমাধানে `map` কলগুলো সরাসরি প্যারেন্ট `<ul>` এলিমেন্টের ভেতরে ইনলাইনে বসানো হয়েছে, তবে পড়তে বেশি সহজ মনে হলে আপনি এগুলোর জন্য ভ্যারিয়েবলও ব্যবহার করতে পারেন।
 
-There is still a bit duplication between the rendered lists. You can go further and extract the repetitive parts into a `<ListSection>` component:
+রেন্ডার করা তালিকা দুটির মধ্যে এখনো কিছুটা পুনরাবৃত্তি রয়েছে। আপনি আরও এক ধাপ এগিয়ে পুনরাবৃত্ত অংশগুলোকে `<ListSection>` নামে একটি আলাদা কম্পোনেন্টে সরিয়ে নিতে পারেন:
 
 <Sandpack>
 
@@ -764,9 +764,9 @@ img { width: 100px; height: 100px; border-radius: 50%; }
 
 </Sandpack>
 
-A very attentive reader might notice that with two `filter` calls, we check each person's profession twice. Checking a property is very fast, so in this example it's fine. If your logic was more expensive than that, you could replace the `filter` calls with a loop that manually constructs the arrays and checks each person once.
+খুব মনোযোগী কোনো পাঠক হয়তো লক্ষ করবেন যে দুবার `filter` কল করার কারণে আমরা প্রতিটি ব্যক্তির পেশা দুবার করে যাচাই করছি। একটি প্রপার্টি যাচাই করা খুব দ্রুত কাজ করে, তাই এই উদাহরণে এতে কোনো সমস্যা নেই। আপনার লজিক যদি এর চেয়ে বেশি ব্যয়বহুল হতো, তবে আপনি `filter` কলের বদলে একটি লুপ ব্যবহার করে নিজেই অ্যারে দুটি তৈরি করতে পারতেন এবং প্রতিটি ব্যক্তিকে একবারই যাচাই করতেন।
 
-In fact, if `people` never change, you could move this code out of your component. From React's perspective, all that matters is that you give it an array of JSX nodes in the end. It doesn't care how you produce that array:
+বস্তুত, `people` যদি কখনো পরিবর্তন না হয়, তবে আপনি এই কোডটি কম্পোনেন্টের বাইরেও সরিয়ে নিতে পারেন। React-এর দৃষ্টিকোণ থেকে, শেষ পর্যন্ত আপনি সেটিকে JSX নোডের একটি অ্যারে দিচ্ছেন কি না সেটিই একমাত্র বিবেচ্য। আপনি কীভাবে সেই অ্যারেটি তৈরি করছেন তা নিয়ে React মাথা ঘামায় না:
 
 <Sandpack>
 
